@@ -26,3 +26,22 @@ probabilities = Statevector.from_instruction(qpe).probabilities_dict(
 )
 print(probabilities)
 plot_histogram(probabilities)
+
+
+from fractions import Fraction
+
+print("Binary\t\tDecimal Phase\tFraction")
+
+for output, probability in probs.items():
+
+    # convert binary number to int
+    decimal = int(output, 2)
+
+    # divide by 2**t
+    phase = decimal / (2**N_COUNT)
+
+    # fraction
+    fraction = Fraction(phase).limit_denominator(15)
+
+    # print result
+    print(f"{output}\t{phase:.6f}\t\t{fraction}")
